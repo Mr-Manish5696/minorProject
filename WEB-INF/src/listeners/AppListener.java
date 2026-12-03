@@ -2,7 +2,6 @@ package listeners;
 
 import java.util.logging.Logger;
 
-import javax.servlet.ServletContext;
 import javax.servlet.ServletContextEvent;
 import javax.servlet.ServletContextListener;
 import javax.servlet.annotation.WebListener;
@@ -17,40 +16,50 @@ public class AppListener implements ServletContextListener {
 
     private static final Logger LOG = Logger.getLogger(AppListener.class.getName());
 
+    private static String env(String name) {
+        String value = System.getenv(name);
+        if (value == null || value.trim().isEmpty()) {
+            LOG.severe("Environment variable missing: " + name);
+            return null;
+        }
+        return value;
+    }
+
     @Override
     public void contextInitialized(ServletContextEvent ev) {
-        ServletContext ctx = ev.getServletContext();
-
         LOG.info("Resume Analyser starting");
 
-        DBManager.configure(
-                ctx.getInitParameter("dbprotocol"),
-                ctx.getInitParameter("dbdriver"),
-                ctx.getInitParameter("dbhost"),
-                ctx.getInitParameter("dbport"),
-                ctx.getInitParameter("dbname"),
-                ctx.getInitParameter("dbuser"),
-                ctx.getInitParameter("dbpassword"));
+        try {
+            DBManager.configure(
+                    env("dbprotocol"),
+                    env("dbdriver"),
+                    env("dbhost"),
+                    env("dbport"),
+                    env("dbname"),
+                    env("dbuser"),
+                    env("dbpassword"));
 
-        EmailManager.configure(
-                ctx.getInitParameter("app_email"),
-                ctx.getInitParameter("app_email_password"),
-                ctx.getInitParameter("smtp_host"),
-                ctx.getInitParameter("smtp_port"));
+            EmailManager.configure(
+                    env("app_email"),
+                    env("app_email_password"),
+                    env("smtp_host"),
+                    env("smtp_port"));
 
-        CaptchaManager.configure(
-                ctx.getInitParameter("captcha_site_key"),
-                ctx.getInitParameter("captcha_api_key"),
-                ctx.getInitParameter("captcha_project_id"),
-                ctx.getInitParameter("captcha_hostname"));
+            CaptchaManager.configure(
+                    env("captcha_site_key"),
+                    env("captcha_api_key"),
+                    env("captcha_project_id"),
+                    env("captcha_hostname"));
 
-        AnalyseResumeAIManager.configure(ctx.getInitParameter("analyser_api_key"));
+            AnalyseResumeAIManager.configure(env("analyser_api_key"));
 
-        LOG.info("Resume Analyser started");
+            LOG.info("Resume Analyser started");
+        } catch (Throwable t) {
+            LOG.log(java.util.logging.Level.SEVERE, "Startup config failed", t);
+        }
     }
 
     @Override
     public void contextDestroyed(ServletContextEvent ev) {
-        // Servlet 3.x ke liye ye method zaroori hai
     }
 }
