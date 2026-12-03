@@ -71,7 +71,7 @@
                                     <img class="lock-img" src="static/media/image/lock_1.png" alt="">
                                     <p class="security-check">Security check</p>
                                 </div>
-                                <div class="g-recaptcha" data-sitekey="${initParam.captcha_site_key}"
+                                <div class="g-recaptcha" data-sitekey="6Le1FiguAAAAAGr_3iYVczK5Xd8ZZvBElG6IgnfM"
                                     data-callback="recaptchaVerification"></div>
                             </div>
                         </div>
