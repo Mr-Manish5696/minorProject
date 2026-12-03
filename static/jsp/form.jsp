@@ -1,7 +1,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
     <div class="form-wrap mx-auto">
-        <div class="card card-1 theme-accent theme-contrast shadow">
-            <div class="card-header">Resume Analyzer</div>
+        <div class="card card-1 shadow">
+            <div class="card-header fg-accent">Resume Analyzer</div>
 
             <div class="card-body">
                 <form class="analyse-form" method="post" enctype="multipart/form-data" action="resume_analyse.do"
