@@ -1,158 +1,159 @@
 package models;
 
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import utils.DBManager;
+import utils.Validator;
 
 public class Resume {
 
-    // ************************** PROPERTIES(VARIABlES) ***************************
+    private static final Logger LOG = Logger.getLogger(Resume.class.getName());
 
-    private Integer resumeId;
-    private String rawText;
+    private int resumeId;
+    private String email;
+    private String companyName;
+    private String jobTitle;
+    private int score;
+    private String resultJson;
     private String filePath;
-    private String parsedAt;
-    private Candidate candidateId; 
+    private LocalDateTime parsedAt;
 
-    // **************************** CONSTRUCTORS *****************************
+    /* Check Email Exist */public static boolean checkEmailExists(String email) {
+        String sql = "SELECT 1 FROM resumes WHERE email = ? LIMIT 1";
 
-    public Resume() {
+        try (Connection con = DBManager.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, Validator.normalizeEmail(email));
+            try (ResultSet rs = ps.executeQuery()) {
+                System.out.println("pass");
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            LOG.log(Level.SEVERE, "Failed to check email", e);
+            return false;
+        }
     }
 
-    public Resume(String rawText, String filePath, String parsedAt, Candidate candidateId) {
+    /* Save Analysed Resume */public boolean saveResumeData() {
+        String sql = "INSERT INTO resumes "
+                + "(email, company_name, job_title, score, result_json, file_path, parsed_at) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection con = DBManager.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, Validator.normalizeEmail(email));
+            ps.setString(2, companyName);
+            ps.setString(3, jobTitle);
+            ps.setInt(4, Math.min(100, Math.max(0, score)));
+            ps.setString(5, resultJson);
+            ps.setString(6, filePath);
+            ps.setObject(7, parsedAt != null ? parsedAt : LocalDateTime.now(ZoneOffset.UTC));
+            return ps.executeUpdate() == 1;
+        } catch (SQLException e) {
+            LOG.log(Level.SEVERE, "Failed to save resume", e);
+            return false;
+        }
+    }
+
+    /* Fetch Analysed Resume */public static List<Resume> fetchByEmail(String email) {
+        List<Resume> list = new ArrayList<>();
+        String sql = "SELECT resume_id, email, company_name, job_title, score, result_json, file_path, parsed_at "
+                + "FROM resumes WHERE email = ? ORDER BY parsed_at DESC LIMIT 50";
+
+        try (Connection con = DBManager.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, Validator.normalizeEmail(email));
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Resume r = new Resume();
+                    r.setResumeId(rs.getInt("resume_id"));
+                    r.setEmail(rs.getString("email"));
+                    r.setCompanyName(rs.getString("company_name"));
+                    r.setJobTitle(rs.getString("job_title"));
+                    r.setScore(rs.getInt("score"));
+                    r.setResultJson(rs.getString("result_json"));
+                    r.setFilePath(rs.getString("file_path"));
+                    r.setParsedAt(rs.getObject("parsed_at", LocalDateTime.class));
+                    list.add(r);
+                }
+            }
+        } catch (SQLException e) {
+            LOG.log(Level.SEVERE, "Failed to fetch resumes", e);
+        }
+        return list;
+    }
+
+    public int getResumeId() {
+        return resumeId;
+    }
+
+    public void setResumeId(int resumeId) {
         this.resumeId = resumeId;
-        this.filePath = filePath;
-        this.parsedAt = parsedAt;
-        this.candidateId = candidateId;
-    }
-
-    /* new candidate registration */
-    public boolean newResumeRegistration() {
-        boolean flag = false;
-
-        try {
-            Connection con = DBManager.getConnection();
-
-            String query = "insert into Resumes(name, email, contact,, gender_id, dob) values (?,?,?,?,?)";
-
-            PreparedStatement ps = con.prepareStatement(query);
-
-            ps.setString(1, name);
-            ps.setString(2, email);
-            ps.setString(3, contact);
-            ps.setInt(4, gender.getGenderId());
-            ps.setDate(5, dob);
-
-            int val = ps.executeUpdate();
-            if (val == 1) {
-                flag = true;
-            }
-
-            con.close();
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return flag;
-    }
-
-    /* Check Email Exist Method */
-    public static boolean checkEmailExists(String email) {
-        boolean flag = false;
-
-        try {
-            Connection con = DBManager.getConnection();
-
-            String query = "select candidate_id from candidates where email=?";
-
-            PreparedStatement ps = con.prepareStatement(query);
-
-            ps.setString(1, email);
-
-            ResultSet rs = ps.executeQuery();
-
-            if (rs.next()) {
-                flag = true;
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return flag;
-    }
-
-    /* Check Phone Exist Method */public static boolean checkPhoneExists(String phone) {
-        boolean flag = false;
-
-        try {
-            Connection con = DBManager.getConnection();
-
-            String query = "select candidate_id from candidates where contact=?";
-
-            PreparedStatement ps = con.prepareStatement(query);
-
-            ps.setString(1, phone);
-
-            ResultSet rs = ps.executeQuery();
-
-            if (rs.next()) {
-                flag = true;
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return flag;
-    }
-
-    // ************************ GETTER SETTER METHODS ***************************
-
-    public Integer getResumeId() {
-        return candidateId;
-    }
-
-    public void setResumeId(Integer candidateId) {
-        this.candidateId = candidateId;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     public String getEmail() {
         return email;
     }
+
     public void setEmail(String email) {
         this.email = email;
     }
 
-    public String getContact() {
-        return contact;
-    }
-    public void setContact(String contact) {
-        this.contact = contact;
+    public String getCompanyName() {
+        return companyName;
     }
 
-    public Gender getGender() {
-        return gender;
-    }
-    public void setGender(Gender gender) {
-        this.gender = gender;
+    public void setCompanyName(String companyName) {
+        this.companyName = companyName;
     }
 
-    public Date getDob() {
-        return dob;
+    public String getJobTitle() {
+        return jobTitle;
     }
-    public void setDob(Date dob) {
-        this.dob = dob;
+
+    public void setJobTitle(String jobTitle) {
+        this.jobTitle = jobTitle;
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public void setScore(int score) {
+        this.score = score;
+    }
+
+    public String getResultJson() {
+        return resultJson;
+    }
+
+    public void setResultJson(String resultJson) {
+        this.resultJson = resultJson;
+    }
+
+    public String getFilePath() {
+        return filePath;
+    }
+
+    public void setFilePath(String filePath) {
+        this.filePath = filePath;
+    }
+
+    public LocalDateTime getParsedAt() {
+        return parsedAt;
+    }
+
+    public void setParsedAt(LocalDateTime parsedAt) {
+        this.parsedAt = parsedAt;
     }
 }

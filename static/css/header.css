@@ -1,0 +1,64 @@
+.header {
+    font-family: sans-serif;
+    font-size: clamp(1rem, 2.5vw + .5rem, 1.5rem);
+    /* screen ke hisaab se */
+}
+
+.nav-bar-ul {
+    width: 85%;
+}
+
+.theme_slider {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 50px;
+    height: 27px;
+    border-radius: 50px;
+    align-self: center;
+    padding: 2px;
+    user-select: none;
+}
+
+.slider {
+    width: 21px;
+    height: 21px;
+    border: 0;
+    padding: 0;
+    border-radius: 50px;
+    align-self: center;
+    justify-self: start;
+    cursor: pointer;
+}
+
+.day_img {
+    width: 18px;
+    height: 18px;
+    align-self: center;
+    justify-self: end;
+}
+
+.theme_slider.active .slider {
+    order: 2;
+    justify-self: end;
+}
+
+.theme_slider.active .day_img {
+    order: 1;
+    justify-self: start;
+}
+
+.recent-result[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 576px) {
+    .nav-bar-ul {
+        width: 100%;
+        border-radius: 0;
+    }
+}
+
+.nav-link[hidden] {
+    display: none !important;
+}

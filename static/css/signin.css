@@ -1,0 +1,85 @@
+.resend-btn,
+.change-email-btn {
+    font-size: 12px;
+    color: rgb(64, 125, 255);
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    padding-left: 2px;
+}
+
+.resend-btn:hover:not(:disabled),
+.change-email-btn:hover:not(:disabled) {
+    text-decoration: underline;
+}
+
+.resend-btn:disabled,
+.change-email-btn:disabled {
+    color: rgb(82, 82, 82);
+    cursor: default;
+}
+
+.hint-text {
+    font-size: 12px;
+    color: rgb(82, 82, 82);
+}
+
+.timer {
+    font-size: 12px;
+    font-weight: bold;
+    color: rgb(64, 125, 255);
+}
+
+.otp-error {
+    display: none;
+}
+
+.otp.is-invalid~.otp-error {
+    display: block;
+}
+
+.flip-card {
+    perspective: 1200px;
+}
+
+.flip-inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.flip-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+    transform: rotateY(180deg);
+}
+
+.flip-card.flipped .flip-inner {
+    transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flip-inner {
+        transition: none;
+    }
+}
+
+.flip-back.otp-locked .resend-btn,
+.flip-back.otp-locked .change-email-btn {
+    color: #d64545;
+    font-weight: 600;
+}
+
+.flip-back.otp-locked .resend-btn:disabled,
+.flip-back.otp-locked .change-email-btn:disabled {
+    opacity: .6;
+}
+
+.flip-back.otp-locked .otp-input {
+    opacity: .5;
+    cursor: not-allowed;
+}

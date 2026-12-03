@@ -1,0 +1,121 @@
+.dialog-body {
+    scrollbar-width: none;
+}
+
+.dialog-body::-webkit-scrollbar {
+    display: none;
+}
+
+.dialog-body .card-header {
+    color: #212529 !important; /* theme ka white override */
+    font-weight: 600;
+    text-align: left;
+}
+
+.dialog-body .card-body,
+.dialog-body h5,
+.dialog-body h6 {
+    text-align: left;
+}
+
+.dialog-body .score-progress {
+    height: 26px;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.dialog-body .score-progress .progress-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3rem;
+    color: #fff;
+    font-weight: 600;
+    transition: width .4s ease;
+}
+
+.dialog-body .card-body.skill-list {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: .5rem;
+}
+
+.dialog-body .skill-list .badge {
+    display: inline-flex;
+    width: auto !important;
+    flex: 0 0 auto;
+    padding: .4em .9em;
+}
+
+.dialog-body .result-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 768px) {
+    .dialog-body .result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dialog-body .edu-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 1rem;
+}
+
+.dialog-body .edu-card {
+    height: 100%;
+}
+
+.dialog-body .edu-badge {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.dialog-body .edu-badge .badge {
+    width: auto !important;
+    flex: 0 0 auto;
+}
+
+.dialog-body .profile-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 1rem;
+}
+
+.dialog-body .profile-item {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+    min-width: 0;
+}
+
+.dialog-body .profile-label {
+    font-size: .8rem;
+    opacity: .65;
+}
+
+.dialog-body .profile-value {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    color: #222;
+}
+
+.dialog-body .skill-feedback {
+    width: 100%;
+    font-weight: 600;
+    margin-top: 0;
+}
+
+.dialog-body .skill-feedback.valid-feedback::before {
+    content: "\2713\00a0";
+}
+
+.dialog-body .skill-feedback.invalid-feedback::before {
+    content: "\2715\00a0";
+}

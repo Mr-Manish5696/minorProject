@@ -5,64 +5,32 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBManager {
-    private static String dbDriver;
-    private static String dbProtocol;
-    private static String dbHost;
-    private static String dbPort;
-    private static String dbName;
+
+    private static String dbURL;
     private static String dbUser;
     private static String dbPassword;
 
-    private static String dbURL;
-
-    public static void configureDataBase() {
-        try {
-            Class.forName(dbDriver);    
-            dbURL = dbProtocol+dbHost+dbPort+"/"+dbName;        
-        } catch(ClassNotFoundException e) {
-            e.printStackTrace();
-        }
+    private DBManager() {
     }
 
-    public static Connection getConnection() {
-        Connection con = null;
-
+    public static void configure(String protocol, String driver, String host, String port,
+            String name, String user, String password) {
         try {
-            con = DriverManager.getConnection(dbURL, dbUser, dbPassword);
-        } catch(SQLException e) {
-            e.printStackTrace();
+            Class.forName(driver);
+        } catch (ClassNotFoundException e) {
+            throw new IllegalStateException("MySQL driver jar (mysql-connector-j) not found in WEB-INF/lib", e);
         }
 
-        return con;
+        String url = protocol + host + ":" + port + "/" + name;
+        if (host.contains("tidbcloud.com")) {
+            url += "?sslMode=VERIFY_IDENTITY";
+        }
+        dbURL = url;
+        dbUser = user;
+        dbPassword = password;
     }
 
-    public static void setDbDriver(String dbDriver) {
-        DBManager.dbDriver = dbDriver;
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(dbURL, dbUser, dbPassword);
     }
-    
-    public static void setDbProtocol(String dbProtocol) {
-        DBManager.dbProtocol = dbProtocol;
-    }
-
-    public static void setDbHost(String dbHost) {
-        DBManager.dbHost = dbHost;
-    }
-
-    public static void setDbPort(String dbPort) {
-        DBManager.dbPort = dbPort;
-    }
-
-    public static void setDbName(String dbName) {
-        DBManager.dbName = dbName;
-    }
-
-    public static void setDbUser(String dbUser) {
-        DBManager.dbUser = dbUser;
-    }
-
-    public static void setDbPassword(String dbPassword) {
-        DBManager.dbPassword = dbPassword;
-    }
-
-    
 }
