@@ -1,6 +1,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
     <div class="form-wrap mx-auto">
-        <div class="card card-1 theme-accent shadow">
+        <div class="card card-1 theme-accent theme-contrast shadow">
             <div class="card-header">Resume Analyzer</div>
 
             <div class="card-body">
