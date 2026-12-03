@@ -1,6 +1,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
     <div class="header theme-accent theme-contrast fw-bolder fs-lg border ps-8 py-2 mt-0">Automate Resume Analyser</div>
-    <div class="nav-bar nav-1 nav-overflow theme-accent d-flex justify-content-center mt-5 mb-10 border-danger"
+    <div class="nav-bar nav-1 nav-overflow theme-accent theme-contrast d-flex justify-content-center mt-5 mb-10 border-danger"
         data-bs-toggle="nav-overflow">
         <ul class="nav-bar-ul nav nav-pills border shadow">
             <li class="nav-item nav-overflow-keep">
