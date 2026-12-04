@@ -20,11 +20,6 @@
                 <a class="nav-link" href="#">About</a>
             </li>
 
-            <li class="nav-item theme_slider bg-accent ms-auto me-10">
-                <button type="button" class="slider bg-white" aria-label="Toggle theme"></button>
-                <img class="day_img" src="static/media/image/sun.png" alt="">
-            </li>
-
             <li class="nav-item recent-result" hidden>
                 <button type="button" class="nav-link see-recent-result">See recent result</button>
             </li>
