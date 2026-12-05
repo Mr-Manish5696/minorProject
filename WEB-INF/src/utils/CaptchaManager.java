@@ -1,11 +1,13 @@
 package utils;
 
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
+import java.net.URI;
 import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -17,7 +19,12 @@ public final class CaptchaManager {
 
     private static final Logger LOG = Logger.getLogger(CaptchaManager.class.getName());
     private static final ObjectMapper MAPPER = new ObjectMapper();
-    private static final int TIMEOUT_MS = 10000;
+    private static final Duration TIMEOUT = Duration.ofSeconds(10);
+
+    private static final HttpClient CLIENT = HttpClient.newBuilder()
+            .version(HttpClient.Version.HTTP_1_1)
+            .connectTimeout(TIMEOUT)
+            .build();
 
     private static String siteKey;
     private static String apiKey;
@@ -27,6 +34,7 @@ public final class CaptchaManager {
     private CaptchaManager() {
     }
 
+    /** Call once at app startup (AppListener), before verifyCaptcha(). */
     public static void configure(String siteKey, String apiKey, String projectId, String expectedHostname) {
         if (isBlank(siteKey) || isBlank(apiKey) || isBlank(projectId) || isBlank(expectedHostname)) {
             throw new IllegalStateException("CaptchaManager: siteKey/apiKey/projectId/expectedHostname missing");
@@ -42,40 +50,29 @@ public final class CaptchaManager {
             return false;
         }
 
-        HttpURLConnection conn = null;
         try {
             String endpoint = "https://recaptchaenterprise.googleapis.com/v1/projects/"
-                    + URLEncoder.encode(projectId, "UTF-8")
+                    + URLEncoder.encode(projectId, StandardCharsets.UTF_8)
                     + "/assessments?key="
-                    + URLEncoder.encode(apiKey, "UTF-8");
+                    + URLEncoder.encode(apiKey, StandardCharsets.UTF_8);
 
-            byte[] payload = MAPPER.writeValueAsBytes(
+            String payload = MAPPER.writeValueAsString(
                     Map.of("event", Map.of("token", token, "siteKey", siteKey)));
 
-            conn = (HttpURLConnection) new URL(endpoint).openConnection();
-            conn.setRequestMethod("POST");
-            conn.setDoOutput(true);
-            conn.setConnectTimeout(TIMEOUT_MS);
-            conn.setReadTimeout(TIMEOUT_MS);
-            conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
+            HttpRequest request = HttpRequest.newBuilder(URI.create(endpoint))
+                    .timeout(TIMEOUT)
+                    .header("Content-Type", "application/json; charset=UTF-8")
+                    .POST(HttpRequest.BodyPublishers.ofString(payload))
+                    .build();
 
-            try (OutputStream os = conn.getOutputStream()) {
-                os.write(payload);
-            }
+            HttpResponse<String> response = CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
 
-            int status = conn.getResponseCode();
-            if (status != HttpURLConnection.HTTP_OK) {
-                try (InputStream es = conn.getErrorStream()) {
-                    LOG.warning("reCAPTCHA API error " + status + ": "
-                            + (es == null ? "" : new String(es.readAllBytes(), "UTF-8")));
-                }
+            if (response.statusCode() != 200) {
+                LOG.warning("reCAPTCHA API error " + response.statusCode() + ": " + response.body());
                 return false;
             }
 
-            JsonNode props;
-            try (InputStream is = conn.getInputStream()) {
-                props = MAPPER.readTree(is).path("tokenProperties");
-            }
+            JsonNode props = MAPPER.readTree(response.body()).path("tokenProperties");
 
             if (!props.path("valid").asBoolean(false)) {
                 LOG.info("Token invalid: " + props.path("invalidReason").asText("UNKNOWN"));
@@ -93,10 +90,10 @@ public final class CaptchaManager {
         } catch (IOException e) {
             LOG.log(Level.SEVERE, "reCAPTCHA verification failed", e);
             return false;
-        } finally {
-            if (conn != null) {
-                conn.disconnect();
-            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            LOG.log(Level.WARNING, "reCAPTCHA verification interrupted", e);
+            return false;
         }
     }
 
