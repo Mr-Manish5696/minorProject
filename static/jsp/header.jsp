@@ -24,7 +24,7 @@
                 <button type="button" class="nav-link see-recent-result">See recent result</button>
             </li>
 
-            <li class="nav-item">
+            <li class="nav-item ms-auto">
                 <button type="button" class="nav-link" id="signin-btn" ${historyVerified ? 'hidden' : '' }>Sign
                     In</button>
                 <button type="button" class="nav-link" id="signout-btn" ${historyVerified ? '' : 'hidden' }>Sign
