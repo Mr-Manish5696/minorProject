@@ -19,8 +19,6 @@ public class EmailExistServlet extends HttpServlet {
         String email = Validator.normalizeEmail(request.getParameter("signInEmail"));
         boolean exist = Validator.isValidEmail(email) &&
                 Resume.checkEmailExists(email);
-        System.out.println(email);
-        System.out.println(exist);
         response.setContentType("text/plain");
         response.getWriter().print(exist);
     }
