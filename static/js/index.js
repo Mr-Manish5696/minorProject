@@ -2,6 +2,9 @@ const $ = (sel) => document.querySelector(sel);
 
 /* ===================== Elements ===================== */
 const mainContainer = $('.main_container');
+const slider = $('.slider');
+const dayImg = $('.day_img');
+const themeSlider = $('.theme_slider');
 const navBar = $('.nav-bar-ul');
 
 const signinBtn = $('#signin-btn');
