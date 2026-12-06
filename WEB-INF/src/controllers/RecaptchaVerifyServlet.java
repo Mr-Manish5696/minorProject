@@ -20,6 +20,8 @@ public class RecaptchaVerifyServlet extends HttpServlet {
 
         boolean verified = CaptchaManager.verifyCaptcha(request.getParameter("g-recaptcha-response"));
 
+        System.out.println(verified);
+
         if (verified) {
             request.getSession().setAttribute("recaptchaVerifiedAt", System.currentTimeMillis());
         } else {
