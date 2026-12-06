@@ -54,6 +54,8 @@ public class SendOTPServlet extends HttpServlet {
         String otp = String.valueOf(100000 + RANDOM.nextInt(900000));
         boolean sent = EmailManager.sendEmail(email, otp);
 
+        System.out.println(">>>>>>>>>>>>>>>>>" + sent + "<<<<<<<<<<<<<<<<<<");
+
         if (sent) {
             session.setAttribute("otp", otp);
             session.setAttribute("otpEmail", email);
