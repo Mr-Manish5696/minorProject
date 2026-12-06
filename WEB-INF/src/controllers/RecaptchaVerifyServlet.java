@@ -19,6 +19,7 @@ public class RecaptchaVerifyServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
 
         boolean verified = CaptchaManager.verifyCaptcha(request.getParameter("g-recaptcha-response"));
+        System.out.println(request.getParameter("g-recaptcha-response"));
 
         System.out.println(verified);
 
