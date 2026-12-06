@@ -43,12 +43,10 @@ public final class CaptchaManager {
         CaptchaManager.apiKey = apiKey;
         CaptchaManager.projectId = projectId;
         CaptchaManager.expectedHostname = expectedHostname;
-        System.out.println("----------------> pass <------------------");
     }
 
     public static boolean verifyCaptcha(String token) {
         if (isBlank(token)) {
-            System.out.println(">>>>>>>>>>>>>>>>>>> false-1 <<<<<<<<<<<<<<<<<<<");
             return false;
         }
 
@@ -71,7 +69,6 @@ public final class CaptchaManager {
 
             if (response.statusCode() != 200) {
                 LOG.warning("reCAPTCHA API error " + response.statusCode() + ": " + response.body());
-                System.out.println(">>>>>>>>>>>>>>>>>>> false-2 <<<<<<<<<<<<<<<<<<<");
                 return false;
             }
 
@@ -79,14 +76,12 @@ public final class CaptchaManager {
 
             if (!props.path("valid").asBoolean(false)) {
                 LOG.info("Token invalid: " + props.path("invalidReason").asText("UNKNOWN"));
-                System.out.println(">>>>>>>>>>>>>>>>>>> false-3 <<<<<<<<<<<<<<<<<<<");
                 return false;
             }
 
             String hostname = props.path("hostname").asText("");
             if (!expectedHostname.equalsIgnoreCase(hostname)) {
                 LOG.info("Hostname mismatch: " + hostname);
-                System.out.println(">>>>>>>>>>>>>>>>>>> false-4 <<<<<<<<<<<<<<<<<<<");
                 return false;
             }
 
@@ -94,18 +89,15 @@ public final class CaptchaManager {
 
         } catch (IOException e) {
             LOG.log(Level.SEVERE, "reCAPTCHA verification failed", e);
-            System.out.println(">>>>>>>>>>>>>>>>>>> false-5 <<<<<<<<<<<<<<<<<<<");
             return false;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             LOG.log(Level.WARNING, "reCAPTCHA verification interrupted", e);
-            System.out.println(">>>>>>>>>>>>>>>>>>> false-6 <<<<<<<<<<<<<<<<<<<");
             return false;
         }
     }
 
     private static boolean isBlank(String s) {
-        System.out.println(">>>>>>>>>>>>>>>>>>> false-7 <<<<<<<<<<<<<<<<<<<");
         return s == null || s.trim().isEmpty();
     }
 }
