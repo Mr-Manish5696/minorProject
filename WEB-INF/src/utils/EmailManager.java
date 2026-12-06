@@ -55,9 +55,11 @@ public class EmailManager {
             long start = System.currentTimeMillis();
             Transport.send(mm);
             LOG.info("SMTP send took " + (System.currentTimeMillis() - start) + " ms");
+            System.out.println(">>>>>>>>>>>>> pass <<<<<<<<<<<<<<");
             return true;
         } catch (MessagingException | UnsupportedEncodingException e) {
             LOG.log(Level.SEVERE, "Failed to send verification email", e);
+            System.out.println(">>>>>>>>>>>>> fail <<<<<<<<<<<<<<");
             return false;
         }
     }
