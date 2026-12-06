@@ -6,7 +6,6 @@
     <div class="dialog-body">
         <div class="flip-card mx-auto w-100">
             <div class="flip-inner">
-                <!-- Front: email -->
                 <div class="flip-face flip-front card theme-accent shadow">
                     <div class="card-body rounded shadow">
                         <p class="mb-5 fg-accent">Sign in to save your analysed resumes and view them anytime. Enter
@@ -28,7 +27,6 @@
                     </div>
                 </div>
 
-                <!-- Back: OTP -->
                 <div class="flip-face flip-back card theme-accent shadow">
                     <div class="card-body rounded shadow">
                         <div class="mt-10 mb-2">
