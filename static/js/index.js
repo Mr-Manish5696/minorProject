@@ -2,9 +2,6 @@ const $ = (sel) => document.querySelector(sel);
 
 /* ===================== Elements ===================== */
 const mainContainer = $('.main_container');
-const slider = $('.slider');
-const dayImg = $('.day_img');
-const themeSlider = $('.theme_slider');
 const navBar = $('.nav-bar-ul');
 
 const signinBtn = $('#signin-btn');
@@ -123,25 +120,6 @@ function markInvalid(el) {
     el.classList.add('is-invalid', 'animation-shake');
     el.parentElement.querySelector('.invalid-feedback')?.classList.remove('d-none');
 }
-
-/* ===================== Theme ===================== */
-slider.addEventListener('click', () => {
-    const toLight = dayImg.getAttribute('src') === MOON;
-    themeSlider.classList.toggle('active');
-    dayImg.src = toLight ? SUN : MOON;
-    themeSlider.classList.toggle('bg-dark', toLight);
-    themeSlider.classList.toggle('bg-secondary', !toLight);
-    mainContainer.classList.toggle('bg-inverse', !toLight);
-    mainContainer.classList.toggle('border-white', toLight);
-    mainContainer.classList.toggle('border-subtle-accent', !toLight);
-    cardBody.classList.toggle('theme-muted', !toLight);
-    navBar.classList.toggle('theme-muted', !toLight);
-    recaptchaBox.classList.toggle('bg-subtle-accent', !toLight);
-    formFields.forEach(f => f.classList.toggle('bg-subtle-accent', !toLight));
-});
-
-slider.addEventListener('mouseenter', () => slider.classList.replace('bg-white', 'bg-secondary'));
-slider.addEventListener('mouseleave', () => slider.classList.replace('bg-secondary', 'bg-white'));
 
 /* ===================== Form: email lock & save switch ===================== */
 function lockEmail(address) {
