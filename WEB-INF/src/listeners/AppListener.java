@@ -41,9 +41,7 @@ public class AppListener implements ServletContextListener {
 
             EmailManager.configure(
                     env("app_email"),
-                    env("app_email_password"),
-                    env("smtp_host"),
-                    env("smtp_port"));
+                    env("brevo_api_key"));
 
             CaptchaManager.configure(
                     env("captcha_site_key"),
