@@ -1,65 +1,77 @@
 package utils;
 
-import java.io.UnsupportedEncodingException;
-import java.util.Properties;
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import javax.mail.Authenticator;
-import javax.mail.Message;
-import javax.mail.MessagingException;
-import javax.mail.PasswordAuthentication;
-import javax.mail.Session;
-import javax.mail.Transport;
-import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeMessage;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class EmailManager {
 
     private static final Logger LOG = Logger.getLogger(EmailManager.class.getName());
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+    private static final URI API_URL = URI.create("https://api.brevo.com/v3/smtp/email");
 
-    private static Session session;
-    private static String fromEmail;
+    private static final HttpClient CLIENT = HttpClient.newBuilder()
+            .version(HttpClient.Version.HTTP_1_1)
+            .connectTimeout(Duration.ofSeconds(10))
+            .build();
+
+    private static String senderEmail;
+    private static String apiKey;
 
     private EmailManager() {
     }
 
-    public static void configure(String email, String password, String host, String port) {
-        Properties props = new Properties();
-        props.put("mail.smtp.host", host);
-        props.put("mail.smtp.port", port);
-        props.put("mail.smtp.auth", "true");
-        props.put("mail.smtp.starttls.enable", "true");
-        props.put("mail.smtp.connectiontimeout", "10000");
-        props.put("mail.smtp.timeout", "10000");
-        props.put("mail.smtp.writetimeout", "10000");
-
-        fromEmail = email;
-        session = Session.getInstance(props, new Authenticator() {
-            @Override
-            protected PasswordAuthentication getPasswordAuthentication() {
-                return new PasswordAuthentication(email, password);
-            }
-        });
+    /** Call once at app startup. senderEmail Brevo mein verified honi chahiye. */
+    public static void configure(String senderEmail, String apiKey) {
+        if (senderEmail == null || senderEmail.isBlank() || apiKey == null || apiKey.isBlank()) {
+            throw new IllegalStateException("EmailManager: sender email / Brevo API key missing");
+        }
+        EmailManager.senderEmail = senderEmail;
+        EmailManager.apiKey = apiKey;
     }
 
     /** toEmail pehle se validate hona chahiye (Validator.isValidEmail). */
     public static boolean sendEmail(String toEmail, String otp) {
         try {
-            MimeMessage mm = new MimeMessage(session);
-            mm.setFrom(new InternetAddress(fromEmail, EmailTemplate.BRAND));
-            mm.setRecipient(Message.RecipientType.TO, new InternetAddress(toEmail.trim()));
-            mm.setSubject(otp + " is your " + EmailTemplate.BRAND + " verification code", "UTF-8");
-            mm.setContent(EmailTemplate.getVerificationMail(otp), "text/html; charset=UTF-8");
+            String payload = MAPPER.writeValueAsString(Map.of(
+                    "sender", Map.of("name", EmailTemplate.BRAND, "email", senderEmail),
+                    "to", List.of(Map.of("email", toEmail.trim())),
+                    "subject", otp + " is your " + EmailTemplate.BRAND + " verification code",
+                    "htmlContent", EmailTemplate.getVerificationMail(otp)));
+
+            HttpRequest request = HttpRequest.newBuilder(API_URL)
+                    .timeout(Duration.ofSeconds(15))
+                    .header("api-key", apiKey)
+                    .header("Content-Type", "application/json")
+                    .header("Accept", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(payload))
+                    .build();
 
             long start = System.currentTimeMillis();
-            Transport.send(mm);
-            LOG.info("SMTP send took " + (System.currentTimeMillis() - start) + " ms");
-            System.out.println(">>>>>>>>>>>>> pass <<<<<<<<<<<<<<");
-            return true;
-        } catch (MessagingException | UnsupportedEncodingException e) {
+            HttpResponse<String> response = CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
+            LOG.info("Email API call took " + (System.currentTimeMillis() - start) + " ms");
+
+            if (response.statusCode() / 100 == 2) {
+                return true;
+            }
+            LOG.warning("Brevo API error " + response.statusCode() + ": " + response.body());
+            return false;
+
+        } catch (IOException e) {
             LOG.log(Level.SEVERE, "Failed to send verification email", e);
-            System.out.println(">>>>>>>>>>>>> fail <<<<<<<<<<<<<<");
+            return false;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            LOG.log(Level.WARNING, "Email sending interrupted", e);
             return false;
         }
     }
