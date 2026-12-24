@@ -1,34 +1,35 @@
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-    <div class="header theme-accent theme-contrast fw-bolder fs-lg border ps-8 py-2 mt-0">Automate Resume Analyser</div>
-    <div class="nav-bar nav-1 nav-overflow theme-accent d-flex justify-content-center mt-5 mb-10 border-danger"
-        data-bs-toggle="nav-overflow">
-        <ul class="nav-bar-ul nav nav-pills shadow">
-            <li class="nav-item nav-overflow-keep">
-                <a class="nav-link" href="#">Home</a>
-            </li>
+<div class="header theme-accent theme-contrast fw-bolder fs-lg border ps-8 py-2 mt-0">Automate Resume Analyser</div>
 
+<div class="nav-bar theme-accent mt-5 mb-10">
+    <nav class="site-nav shadow">
+
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Menu" aria-expanded="false"
+            aria-controls="nav-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+
+        <ul id="nav-menu" class="nav-bar-ul nav nav-pills nav-menu">
+            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
             <li class="nav-item">
-                <button class="nav-link" type="button" id="history-btn"
+                <button type="button" class="nav-link" id="history-btn" data-action="history"
                     data-verified="${historyVerified}">History</button>
             </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="#">Contact</a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="#">About</a>
-            </li>
-
+            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
             <li class="nav-item recent-result" hidden>
-                <button type="button" class="nav-link see-recent-result">See recent result</button>
-            </li>
-
-            <li class="nav-item ms-auto">
-                <button type="button" class="nav-link" id="signin-btn" ${historyVerified ? 'hidden' : '' }>Sign
-                    In</button>
-                <button type="button" class="nav-link" id="signout-btn" ${historyVerified ? '' : 'hidden' }>Sign
-                    Out</button>
+                <button type="button" class="nav-link see-recent-result" data-action="recent">See recent
+                    result</button>
             </li>
         </ul>
-    </div>
+
+        <div class="nav nav-pills nav-actions">
+            <button type="button" class="nav-link" id="signin-btn" data-action="signin"
+                ${historyVerified ? 'hidden' : ''}>Sign In</button>
+            <button type="button" class="nav-link" id="signout-btn" data-action="signout"
+                ${historyVerified ? '' : 'hidden'}>Sign Out</button>
+        </div>
+    </nav>
+</div>
