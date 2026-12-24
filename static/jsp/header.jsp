@@ -25,11 +25,11 @@
             </li>
         </ul>
 
-        <div class="nav nav-pills nav-actions">
-            <button type="button" class="nav-link" id="signin-btn" data-action="signin"
-                ${historyVerified ? 'hidden' : ''}>Sign In</button>
-            <button type="button" class="nav-link" id="signout-btn" data-action="signout"
-                ${historyVerified ? '' : 'hidden'}>Sign Out</button>
+        <div class="nav nav-pills nav-actions p-0">
+            <button type="button" class="nav-link" id="signin-btn" data-action="signin" ${historyVerified ? 'hidden'
+                : '' }>Sign In</button>
+            <button type="button" class="nav-link" id="signout-btn" data-action="signout" ${historyVerified ? ''
+                : 'hidden' }>Sign Out</button>
         </div>
     </nav>
 </div>
