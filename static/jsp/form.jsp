@@ -66,7 +66,7 @@
                             </div>
 
                             <div
-                                class="recaptcha-box border d-flex justify-content-center shadow rounded-6 py-4 gap-6 bg-white">
+                                class="recaptcha-box border d-flex justify-content-center shadow rounded-6 py-4 gap-6">
                                 <div>
                                     <img class="lock-img" src="static/media/image/lock_1.png" alt="">
                                     <p class="security-check">Security check</p>
