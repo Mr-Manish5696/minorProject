@@ -93,6 +93,23 @@ let emailLocked = analyseForm.dataset.locked === 'true';
 let historyVerified = historyBtn.dataset.verified === 'true';
 let afterVerify = 'none';
 
+/* ===================== NavBar ===================== */
+function setNavOpen(open) {
+    navMenu.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setNavOpen(false);
+});
+
+navToggle.addEventListener('click', () => setNavOpen(!navMenu.classList.contains('open')));
+
+document.addEventListener('click', (e) => {
+    if (e.target.closest('#nav-toggle')) return;
+    if (!e.target.closest('#nav-menu') || e.target.closest('#nav-menu .nav-link')) setNavOpen(false);
+});
+
 /* ===================== Helpers ===================== */
 async function postText(url, params) {
     const resp = await fetch(url, { method: 'POST', body: new URLSearchParams(params) });
