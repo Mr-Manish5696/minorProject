@@ -180,3 +180,10 @@
         background: rgba(122, 70, 255, .15);
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .site-nav .nav-menu,
+    .nav-menu .nav-link::after {
+        transition: none;
+    }
+}
