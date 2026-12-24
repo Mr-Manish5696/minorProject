@@ -2,7 +2,7 @@
     <div class="header theme-accent theme-contrast fw-bolder fs-lg border ps-8 py-2 mt-0">Automate Resume Analyser</div>
     <div class="nav-bar nav-1 nav-overflow theme-accent d-flex justify-content-center mt-5 mb-10 border-danger"
         data-bs-toggle="nav-overflow">
-        <ul class="nav-bar-ul nav nav-pills border shadow">
+        <ul class="nav-bar-ul nav nav-pills shadow">
             <li class="nav-item nav-overflow-keep">
                 <a class="nav-link" href="#">Home</a>
             </li>
