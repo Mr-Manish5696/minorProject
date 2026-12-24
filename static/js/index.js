@@ -2,10 +2,10 @@ const $ = (sel) => document.querySelector(sel);
 
 /* ===================== Elements ===================== */
 const mainContainer = $('.main_container');
-const slider = $('.slider');
-const dayImg = $('.day_img');
-const themeSlider = $('.theme_slider');
-const navBar = $('.nav-bar-ul');
+
+const navBar = $('.site-nav');
+const navToggle = $('#nav-toggle');
+const navMenu = $('#nav-menu');
 
 const signinBtn = $('#signin-btn');
 const signoutBtn = $('#signout-btn');
@@ -552,7 +552,6 @@ const sendOTP = async () =>
 
 const emailExist = async () =>
     (await postText('email_exist.do', { signInEmail: signInEmail.value.trim() })) === 'true';
-
 
 function setLinksEnabled(on) {
     [changeEmailBtn, resendBtn].forEach(b => b.toggleAttribute('disabled', !on));
