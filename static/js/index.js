@@ -7,6 +7,10 @@ const navBar = $('.site-nav');
 const navToggle = $('#nav-toggle');
 const navMenu = $('#nav-menu');
 
+const aboutDialog = $('#about-dialog');
+const aboutDialogBody = $('.about-body');
+const aboutCloseBtn = $('.about-close');
+
 const signinBtn = $('#signin-btn');
 const signoutBtn = $('#signout-btn');
 const invokerDialog = $('#invokerDialog');
@@ -65,10 +69,6 @@ const RULES = {
     email: EMAIL_RE
 };
 
-const MOON = 'static/media/image/moon.png';
-const SUN = 'static/media/image/sun.png';
-const DOT = '\u00B7';
-
 const EDU_STYLE = {
     Degree: { label: 'Degree', theme: 'theme-primary' },
     Diploma: { label: 'Diploma', theme: 'theme-accent' },
@@ -108,6 +108,15 @@ navToggle.addEventListener('click', () => setNavOpen(!navMenu.classList.contains
 document.addEventListener('click', (e) => {
     if (e.target.closest('#nav-toggle')) return;
     if (!e.target.closest('#nav-menu') || e.target.closest('#nav-menu .nav-link')) setNavOpen(false);
+});
+
+function resetAboutScroll() {
+    aboutDialog.scrollTop = 0;
+    aboutDialogBody.scrollTop = 0;
+}
+
+aboutCloseBtn.addEventListener('click', () => {
+    resetAboutScroll();
 });
 
 /* ===================== Helpers ===================== */
