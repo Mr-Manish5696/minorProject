@@ -16,6 +16,7 @@
         <link rel="stylesheet" href="static/css/resultStyle.css">
         <link rel="stylesheet" href="static/css/formStyle.css">
         <link rel="stylesheet" href="static/css/signin.css">
+        <link rel="stylesheet" href="static/css/about.css">
         <script src="https://www.google.com/recaptcha/enterprise.js" async defer></script>
     </head>
 
