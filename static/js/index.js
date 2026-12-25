@@ -11,6 +11,8 @@ const aboutDialog = $('#about-dialog');
 const aboutDialogBody = $('.about-body');
 const aboutCloseBtn = $('.about-close');
 
+const contactRequest = $('.contact-request');
+
 const signinBtn = $('#signin-btn');
 const signoutBtn = $('#signout-btn');
 const invokerDialog = $('#invokerDialog');
@@ -112,6 +114,7 @@ document.addEventListener('click', (e) => {
     if (!e.target.closest('#nav-menu') || e.target.closest('#nav-menu .nav-link')) setNavOpen(false);
 });
 
+/* ===================== About Us ===================== */
 function resetAboutScroll() {
     aboutDialog.scrollTop = 0;
     aboutDialogBody.scrollTop = 0;
@@ -119,6 +122,42 @@ function resetAboutScroll() {
 
 aboutCloseBtn.addEventListener('click', () => {
     resetAboutScroll();
+});
+
+/* ===================== Contact Us ===================== */
+async function showToast(message, type) {
+    const { Toast } = await import(
+        "https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
+    );
+    const el = document.getElementById("contactToast");
+    el.classList.remove("theme-success", "theme-danger");
+    el.classList.add("theme-" + type);
+    document.getElementById("contactToastBody").textContent = message;
+    Toast.getOrCreateInstance(el).show();
+}
+
+contactRequest.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const form = e.target;
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true;
+
+    try {
+        const response = await fetch(form.getAttribute("action"), {
+            method: "POST",
+            body: new URLSearchParams(new FormData(form))
+        });
+        if (!response.ok) throw new Error("Status " + response.status);
+
+        form.reset();
+        await showToast("Message Sended", "success");
+    } catch (err) {
+        console.error(err);
+        await showToast("Message not sended", "danger");
+    } finally {
+        btn.disabled = false;
+    }
 });
 
 /* ===================== Helpers ===================== */
