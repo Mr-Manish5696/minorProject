@@ -2,7 +2,7 @@
     aria-labelledby="aboutDialogLabel">
     <div class="dialog-header fg-white">
         <h1 class="dialog-title" id="aboutDialogLabel">About us</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+        <button type="button" class="btn-close about-close" data-bs-dismiss="dialog" aria-label="Close"></button>
     </div>
 
     <div class="dialog-body about-body rounded-bottom-6 p-9">
