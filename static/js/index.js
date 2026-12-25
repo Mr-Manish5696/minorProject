@@ -76,7 +76,7 @@ const EDU_STYLE = {
 };
 const EDU_ORDER = { Degree: 0, Diploma: 1, Other: 2 };
 
-const SCORE_THEME = { high: 'theme-success', mid: 'theme-warning', low: 'theme-danger' };
+const SCORE_LABEL = { high: 'Strong match', mid: 'Fair match', low: 'Low match' };
 const SCORE_COLORS = { // [background, border, text]
     high: ['#e8f7ee', '#2e9e5b', '#14532d'],
     mid: ['#fff6dd', '#e0a100', '#664500'],
@@ -127,6 +127,7 @@ function make(tag, className, text) {
 const asList = (v) => Array.isArray(v) ? v : [];
 const clean = (v) => (v == null || String(v).trim().toLowerCase() === 'null') ? '' : String(v).trim();
 const clampScore = (v) => Math.min(100, Math.max(0, Number(v) || 0));
+const initials = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
 const scoreLevel = (score) => score >= 85 ? 'high' : score >= 35 ? 'mid' : 'low';
 
 function setValidity(el, ok) {
@@ -373,7 +374,6 @@ function renderProfile(node, d) {
     const linkedIn = clean(u.linkedIn);
 
     const rows = [
-        ['Name', clean(u.name), ''],
         ['Email', mail, mail ? 'mailto:' + mail : ''],
         ['Phone', phone, phone ? 'tel:' + phone.replace(/[^\d+]/g, '') : ''],
         ['Location', clean(u.location), ''],
@@ -411,21 +411,26 @@ function renderProfile(node, d) {
 function renderResult(d) {
     d = d || {};
     const node = document.getElementById('resultTemplate').content.cloneNode(true);
+    const field = (name) => node.querySelector(`[data-field="${name}"]`);
 
     renderProfile(node, d);
 
-    node.querySelector('[data-field="companyName"]').textContent = clean(d.company_name) || '-';
-    node.querySelector('[data-field="jobTitle"]').textContent = clean(d.job_title) || '-';
-    node.querySelector('[data-field="summary"]').textContent = clean(d.summary);
+    const user = (Array.isArray(d.user_details) ? d.user_details[0] : d.user_details) || {};
+    const name = clean(user.name) || 'Candidate';
+    field('name').textContent = name;
+    field('avatar').textContent = initials(name);
+    field('companyName').textContent = clean(d.company_name) || '-';
+    field('jobTitle').textContent = clean(d.job_title) || '-';
+    field('summary').textContent = clean(d.summary) || 'No summary available.';
 
     const score = clampScore(d.score);
     const level = scoreLevel(score);
-    const bar = node.querySelector('[data-field="bar"]');
-    bar.style.width = score + '%';
-    bar.textContent = score + '%';
-    bar.setAttribute('aria-valuenow', score);
-    bar.classList.add(SCORE_THEME[level]);
-    if (level === 'mid') bar.classList.add('theme-contrast');
+    const ring = field('ring');
+    ring.style.setProperty('--score', score);
+    ring.classList.add('score-' + level);
+    ring.setAttribute('aria-label', `Match score ${score}%`);
+    field('scoreText').textContent = score + '%';
+    field('scoreLabel').textContent = SCORE_LABEL[level];
 
     node.querySelectorAll('[data-list]').forEach(el => {
         const skills = asList(d[el.dataset.list]).map(clean).filter(Boolean);
@@ -547,11 +552,7 @@ function setOtpLocked(on, message) {
     }
 }
 
-const sendOTP = async () =>
-    (await postText('send_otp.do', { signInEmail: signInEmail.value.trim() })) === 'true';
-
-const emailExist = async () =>
-    (await postText('email_exist.do', { signInEmail: signInEmail.value.trim() })) === 'true';
+const sendOTP = () => postText('send_otp.do', { signInEmail: signInEmail.value.trim() });
 
 function setLinksEnabled(on) {
     [changeEmailBtn, resendBtn].forEach(b => b.toggleAttribute('disabled', !on));
@@ -586,26 +587,27 @@ signInEmail.addEventListener('input', () => {
 sendOTPBtn.addEventListener('click', async () => {
     sendOTPBtn.innerText = 'Sending OTP...';
     sendOTPBtn.setAttribute('disabled', 'true');
+
+    let result = 'false';
     try {
-        if (!await emailExist()) {
-            console.log("pass");
-            document.querySelector('.wrong-email').classList.add('d-block');
-            signInEmail.classList.add('is-invalid');
-            throw new Error('Wrong email or no analysed result were saved with this email.');
-        } else {
-            if (!await sendOTP()) throw new Error('OTP not sent');
-            console.log("pass?");
-            sendOTPBtn.innerText = 'OTP Sent Successfully';
-            sendOTPBtn.classList.replace('theme-accent', 'theme-success');
-            countDownStart();
-            setTimeout(() => flipTo(true), 1000);
-            document.querySelector('.wrong-email').classList.replace('d-block', 'd-none');
-        }
+        result = await sendOTP();
     } catch (err) {
         console.log(err);
+    }
+
+    if (result === 'true') {
+        sendOTPBtn.innerText = 'OTP Sent Successfully';
+        sendOTPBtn.classList.replace('theme-accent', 'theme-success');
+        countDownStart();
+        setTimeout(() => flipTo(true), 1000);
+        return;
+    }
+
+    sendOTPBtn.innerText = result === 'cooldown' ? 'Please wait a minute and retry' : 'Could not send OTP';
+    setTimeout(() => {
         sendOTPBtn.innerText = 'Send OTP';
         sendOTPBtn.removeAttribute('disabled');
-    }
+    }, 3000);
 });
 
 resendBtn.addEventListener('click', async () => {
