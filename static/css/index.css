@@ -1,0 +1,19 @@
+.theme-bg {
+    background-color: #ffffff;
+    color: #212529;
+}
+
+.header-theme {
+    background-color: rgb(123, 103, 152);
+}
+
+@media (prefers-color-scheme: dark) {
+    .theme-bg {
+        background-color: #212529;
+        color: #ffffff;
+    }
+
+    .header-theme {
+        background-color: rgb(51, 50, 52);
+    }
+}
