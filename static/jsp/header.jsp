@@ -17,7 +17,11 @@
                 <button type="button" class="nav-link" id="history-btn" data-action="history"
                     data-verified="${historyVerified}">History</button>
             </li>
-            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+            <li class="nav-item">
+                <button type="button" class="nav-link contact-us" data-bs-toggle="dialog"
+                    data-bs-target="#contact-dialog" data-bs-backdrop="static">
+                    Contact
+                </button>
             <li class="nav-item">
                 <button type="button" class="nav-link about-us" data-bs-toggle="dialog" data-bs-target="#about-dialog"
                     data-bs-backdrop="static">About</button>
