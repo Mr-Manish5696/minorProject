@@ -1,0 +1,112 @@
+.card-body {
+    text-align: left;
+}
+
+.theme-tiles {
+    background-color: #7a46ff;
+}
+
+.about-title {
+    margin: 0 0 .25rem;
+    font-size: clamp(1.4rem, 3vw + .6rem, 2rem);
+}
+
+.about-tagline {
+    margin-bottom: .75rem;
+    font-size: 1.1rem;
+    font-style: italic;
+    opacity: .85;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 1rem;
+}
+
+.about-tile {
+    padding: 1rem;
+    border: 1px solid rgba(122, 70, 255, .3);
+    border-radius: .75rem;
+    background: rgba(122, 70, 255, .08);
+}
+
+.about-tile-icon {
+    margin-bottom: .4rem;
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.about-tile h3 {
+    margin: 0 0 .25rem;
+    font-size: 1rem;
+}
+
+.about-tile p {
+    margin: 0;
+    font-size: .9rem;
+    opacity: .85;
+}
+
+/* numbered steps */
+.about-steps {
+    display: grid;
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.about-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    counter-increment: step;
+}
+
+.about-steps li::before {
+    content: counter(step);
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: #7a46ff;
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+/* privacy list */
+.about-list {
+    padding-left: 1.2rem;
+}
+
+.about-list li+li {
+    margin-top: .35rem;
+}
+
+/* do cards ek line mein */
+.about-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.about-footer {
+    text-align: center;
+    font-size: .9rem;
+    opacity: .85;
+}
+
+@media (max-width: 768px) {
+    .about-section {
+        width: 92%;
+    }
+
+    .about-two {
+        grid-template-columns: 1fr;
+    }
+}
