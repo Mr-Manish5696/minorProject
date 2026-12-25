@@ -39,7 +39,6 @@ public class EmailManager {
         EmailManager.apiKey = apiKey;
     }
 
-    /** toEmail pehle se validate hona chahiye (Validator.isValidEmail). */
     public static boolean sendEmail(String toEmail, String otp) {
         try {
             String payload = MAPPER.writeValueAsString(Map.of(
@@ -72,6 +71,43 @@ public class EmailManager {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             LOG.log(Level.WARNING, "Email sending interrupted", e);
+            return false;
+        }
+    }
+
+    public static boolean sendContactMail(String name, String userEmail,
+            String subject, String message) {
+        try {
+            String payload = MAPPER.writeValueAsString(Map.of(
+                    "sender", Map.of("name", EmailTemplate.BRAND, "email", senderEmail),
+                    "to", List.of(Map.of("email", senderEmail)),
+                    "replyTo", Map.of("email", userEmail, "name", name),
+                    "subject", "[Contact] " + subject,
+                    // textContent: user ka HTML render nahi hoga
+                    "textContent", "Name: " + name + "\nEmail: " + userEmail
+                            + "\n\n" + message));
+
+            HttpRequest request = HttpRequest.newBuilder(API_URL)
+                    .timeout(Duration.ofSeconds(15))
+                    .header("api-key", apiKey)
+                    .header("Content-Type", "application/json")
+                    .header("Accept", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(payload))
+                    .build();
+
+            HttpResponse<String> response = CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() / 100 == 2) {
+                return true;
+            }
+            LOG.warning("Brevo API error " + response.statusCode() + ": " + response.body());
+            return false;
+
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, "Failed to send contact email", e);
+            return false;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
             return false;
         }
     }
