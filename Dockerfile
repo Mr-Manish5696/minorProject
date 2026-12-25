@@ -18,14 +18,6 @@ RUN set -e; \
       $(find /tmp/project -name "*.java")
 
 RUN set -e; \
-    LIB=/usr/local/tomcat/webapps/ROOT/WEB-INF/lib; \
-    curl -fsSL -o $LIB/taglibs-standard-spec-1.2.5.jar \
-      https://repo1.maven.org/maven2/org/apache/taglibs/taglibs-standard-spec/1.2.5/taglibs-standard-spec-1.2.5.jar; \
-    curl -fsSL -o $LIB/taglibs-standard-impl-1.2.5.jar \
-      https://repo1.maven.org/maven2/org/apache/taglibs/taglibs-standard-impl/1.2.5/taglibs-standard-impl-1.2.5.jar; \
-    ls -l $LIB | grep -i taglibs
-
-RUN set -e; \
     ROOT=/usr/local/tomcat/webapps/ROOT; \
     rm -f $ROOT/WEB-INF/lib/servlet-api.jar \
           $ROOT/WEB-INF/lib/jasper.jar \
