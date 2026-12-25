@@ -31,7 +31,6 @@ public class SendOTPServlet extends HttpServlet {
         String email = Validator.normalizeEmail(request.getParameter("signInEmail"));
         if (!Validator.isValidEmail(email)) {
             response.getWriter().print("false");
-            System.out.println(">>>>>>>>>>> false_1 <<<<<<<<<<<<<<");
             return;
         }
 
@@ -43,12 +42,10 @@ public class SendOTPServlet extends HttpServlet {
         if ((sessionLast != null && now - sessionLast < RESEND_COOLDOWN_MS)
                 || (emailLast != null && now - emailLast < RESEND_COOLDOWN_MS)) {
             response.getWriter().print("cooldown");
-            System.out.println(">>>>>>>>>>> false_2 <<<<<<<<<<<<<<");
             return;
         }
 
         if (LAST_SENT_BY_EMAIL.size() > 10_000) {
-            System.out.println(">>>>>>>>>>> false_3 <<<<<<<<<<<<<<");
             LAST_SENT_BY_EMAIL.clear();
         }
         session.setAttribute("otpSentAt", now);
@@ -56,8 +53,6 @@ public class SendOTPServlet extends HttpServlet {
 
         String otp = String.valueOf(100000 + RANDOM.nextInt(900000));
         boolean sent = EmailManager.sendEmail(email, otp);
-
-        System.out.println(">>>>>>>>>>>>>>>>>" + sent + "<<<<<<<<<<<<<<<<<<");
 
         if (sent) {
             session.setAttribute("otp", otp);
