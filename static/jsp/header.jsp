@@ -1,7 +1,7 @@
 <div class="header theme-accent theme-contrast fw-bolder fs-lg border ps-8 py-2 mt-0">Automate Resume Analyser</div>
 
 <div class="nav-bar theme-accent mt-5 mb-10">
-    <nav class="site-nav shadow">
+    <nav class="site-nav">
 
         <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Menu" aria-expanded="false"
             aria-controls="nav-menu">
