@@ -26,12 +26,12 @@
             value="${not empty sessionScope.verifiedEmail and now.time - sessionScope.verifiedAt < 1800000}" />
         <c:set var="lockedEmail" scope="request" value="${historyVerified ? sessionScope.verifiedEmail : ''}" />
         <div class="main_container border border-white" style="min-height: 100vh;height: auto;">
+            <c:import url="static/jsp/about.jsp" />
             <c:import url="static/jsp/header.jsp" />
             <c:import url="static/jsp/history.jsp" />
             <c:import url="static/jsp/signin.jsp" />
             <c:import url="static/jsp/result.jsp" />
             <c:import url="static/jsp/form.jsp" />
-            <c:import url="static/jsp/about.jsp" />
         </div>
         <script src="static/js/index.js"></script>
     </body>
