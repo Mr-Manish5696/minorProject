@@ -27,22 +27,6 @@ public class Resume {
     private String filePath;
     private LocalDateTime parsedAt;
 
-    /* Check Email Exist */public static boolean checkEmailExists(String email) {
-        String sql = "SELECT 1 FROM resumes WHERE email = ? LIMIT 1";
-
-        try (Connection con = DBManager.getConnection();
-                PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, Validator.normalizeEmail(email));
-            try (ResultSet rs = ps.executeQuery()) {
-                System.out.println("pass");
-                return rs.next();
-            }
-        } catch (SQLException e) {
-            LOG.log(Level.SEVERE, "Failed to check email", e);
-            return false;
-        }
-    }
-
     /* Save Analysed Resume */public boolean saveResumeData() {
         String sql = "INSERT INTO resumes "
                 + "(email, company_name, job_title, score, result_json, file_path, parsed_at) "
