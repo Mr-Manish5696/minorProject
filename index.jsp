@@ -17,16 +17,18 @@
         <link rel="stylesheet" href="static/css/formStyle.css">
         <link rel="stylesheet" href="static/css/signin.css">
         <link rel="stylesheet" href="static/css/about.css">
+        <link rel="stylesheet" href="static/css/contact.css">
         <script src="https://www.google.com/recaptcha/enterprise.js" async defer></script>
     </head>
 
-    <body>
+    <body class="main_container">
         <jsp:useBean id="now" class="java.util.Date" />
         <c:set var="historyVerified" scope="request"
             value="${not empty sessionScope.verifiedEmail and now.time - sessionScope.verifiedAt < 1800000}" />
         <c:set var="lockedEmail" scope="request" value="${historyVerified ? sessionScope.verifiedEmail : ''}" />
         <div class="main_container border border-white" style="min-height: 100vh;height: auto;">
             <c:import url="static/jsp/about.jsp" />
+            <c:import url="static/jsp/contact.jsp" />
             <c:import url="static/jsp/header.jsp" />
             <c:import url="static/jsp/history.jsp" />
             <c:import url="static/jsp/signin.jsp" />
