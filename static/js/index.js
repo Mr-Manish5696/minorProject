@@ -69,6 +69,8 @@ const RULES = {
     email: EMAIL_RE
 };
 
+const DOT = '\u00B7';
+
 const EDU_STYLE = {
     Degree: { label: 'Degree', theme: 'theme-primary' },
     Diploma: { label: 'Diploma', theme: 'theme-accent' },
