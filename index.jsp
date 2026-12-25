@@ -30,6 +30,7 @@
             <c:import url="static/jsp/signin.jsp" />
             <c:import url="static/jsp/result.jsp" />
             <c:import url="static/jsp/form.jsp" />
+            <c:import url="static/jsp/about.jsp" />
         </div>
         <script src="static/js/index.js"></script>
     </body>
