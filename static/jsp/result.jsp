@@ -1,69 +1,72 @@
 <template id="resultTemplate">
-    <div class="card shadow mb-4" data-field="profileCard">
-        <div class="card-header bg-subtle-accent">Candidate details</div>
-        <div class="card-body profile-list" data-field="profile"></div>
-    </div>
 
-    <div class="card shadow mb-4">
-        <div class="card-header bg-subtle-accent">Applied for</div>
-        <div class="card-body profile-list">
-            <div class="profile-item">
-                <span class="profile-label">Company</span>
-                <span class="profile-value" data-field="companyName"></span>
-            </div>
-            <div class="profile-item">
-                <span class="profile-label">Job title</span>
-                <span class="profile-value" data-field="jobTitle"></span>
+    <!-- Hero: naam, role aur match score -->
+    <section class="r-hero">
+        <div class="r-hero-main">
+            <div class="r-avatar" data-field="avatar" aria-hidden="true">?</div>
+            <div class="r-hero-text">
+                <h2 class="r-name" data-field="name">Candidate</h2>
+                <p class="r-role">
+                    <span data-field="jobTitle"></span>
+                    <span class="r-at">at</span>
+                    <span data-field="companyName"></span>
+                </p>
             </div>
         </div>
-    </div>
 
-    <div class="card shadow mb-4">
-        <div class="card-header bg-subtle-accent">Match score</div>
-        <div class="card-body">
-            <div class="progress score-progress bg-secondary">
-                <div class="progress-bar" data-field="bar" role="progressbar"></div>
+        <div class="r-score" data-field="ring" role="img" aria-label="Match score">
+            <div class="r-score-inner">
+                <strong data-field="scoreText">0%</strong>
+                <span data-field="scoreLabel">Match</span>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div class="card shadow mb-4">
-        <div class="card-header bg-subtle-accent">Summary</div>
-        <div class="card-body bg-muted">
-            <p class="mb-0" data-field="summary"></p>
-        </div>
-    </div>
+    <!-- Contact -->
+    <section class="r-section" data-field="profileCard">
+        <h3 class="r-title">Contact</h3>
+        <div class="profile-list" data-field="profile"></div>
+    </section>
 
-    <div class="result-grid mb-4">
-        <div class="card shadow">
-            <div class="card-header bg-subtle-accent">Matching skills</div>
-            <div class="card-body skill-list" data-list="matching_skills" data-badge="theme-success"
-                data-empty-type="invalid" data-empty-text="No matching skills found with the job description.">
+    <!-- Summary -->
+    <section class="r-section">
+        <h3 class="r-title">Summary</h3>
+        <p class="r-summary" data-field="summary"></p>
+    </section>
+
+    <!-- Matching / Missing skills -->
+    <div class="result-grid">
+        <section class="r-section">
+            <h3 class="r-title">Matching skills</h3>
+            <div class="skill-list" data-list="matching_skills" data-badge="theme-success" data-empty-type="invalid"
+                data-empty-text="No matching skills found with the job description.">
             </div>
-        </div>
-        <div class="card shadow">
-            <div class="card-header bg-subtle-accent">Missing skills</div>
-            <div class="card-body skill-list" data-list="missing_skills" data-badge="theme-danger"
-                data-empty-type="valid"
+        </section>
+        <section class="r-section">
+            <h3 class="r-title">Missing skills</h3>
+            <div class="skill-list" data-list="missing_skills" data-badge="theme-danger" data-empty-type="valid"
                 data-empty-text="Great! No missing skills. This resume covers everything required.">
             </div>
-        </div>
+        </section>
     </div>
 
-    <div class="card shadow mb-4">
-        <div class="card-header bg-subtle-accent">All skills found in resume</div>
-        <div class="card-body skill-list" data-list="skills" data-badge="theme-secondary"></div>
-    </div>
+    <!-- All skills -->
+    <section class="r-section">
+        <h3 class="r-title">All skills found in resume</h3>
+        <div class="skill-list" data-list="skills" data-badge="theme-secondary"></div>
+    </section>
 
-    <div class="card shadow mb-4">
-        <div class="card-header bg-subtle-accent">Experience</div>
-        <div class="card-body edu-list" data-field="experience"></div>
-    </div>
+    <!-- Experience -->
+    <section class="r-section">
+        <h3 class="r-title">Experience</h3>
+        <div class="edu-list" data-field="experience"></div>
+    </section>
 
-    <div class="card shadow">
-        <div class="card-header bg-subtle-accent">Education</div>
-        <div class="card-body edu-list" data-field="education"></div>
-    </div>
+    <!-- Education -->
+    <section class="r-section">
+        <h3 class="r-title">Education</h3>
+        <div class="edu-list" data-field="education"></div>
+    </section>
 </template>
 
 <dialog class="dialog dialog-xl dialog-scrollable bg-accent" id="staticBackdropDialog"
@@ -72,5 +75,5 @@
         <h1 class="dialog-title" id="staticBackdropDialogLabel">Resume Analysed Result</h1>
         <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
     </div>
-    <div class="dialog-body result-body p-4 bg-white rounded-bottom-6"></div>
+    <div class="dialog-body result-body p-4 rounded-bottom-6"></div>
 </dialog>
