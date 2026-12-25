@@ -17,10 +17,6 @@
                             <input type="email" class="form-control signin-email" id="signin-email" name="signinEmail"
                                 placeholder="name@example.com" required>
                             <p class="invalid-feedback my-0">Please enter a valid email address.</p>
-                            <p class="invalid-feedback wrong-email my-0">Wrong email or no analysed result were saved
-                                with
-                                this email.
-                            </p>
                         </div>
                         <button type="button" class="sent-otp-btn btn-solid theme-accent mx-auto d-block px-8 mt-8"
                             disabled>Send OTP</button>
